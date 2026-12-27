@@ -1,7 +1,7 @@
 const releaseInfo = (() => {
   const version = "v0.1.0-beta";
   const get = id => document.getElementById(id);
-  const repo = "https://github.com/Erimaru11/kick75-companion-public";
+  const repo = "https://github.com/Erimaru11/nuphy-companion";
   // Only list published, tested community releases. Match exact predecessor
   // formats and product ID. Never compare a vendor build to a diagnostic ID.
   const released = [];

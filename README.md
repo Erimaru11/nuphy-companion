@@ -1,6 +1,6 @@
 # NuPhy Companion
 
-[Open the web app](https://erimaru11.github.io/kick75-companion-public/) · [Release notes](CHANGELOG.md) · [Report a problem](https://github.com/Erimaru11/kick75-companion-public/issues/new/choose)
+[Open the web app](https://erimaru11.github.io/nuphy-companion/) · [Release notes](CHANGELOG.md) · [Report a problem](https://github.com/Erimaru11/nuphy-companion/issues/new/choose)
 
 An independent, open-source editor for compatible NuPhy QMK/VIA keyboards. Use desktop Chrome or Edge and a USB data cable. No account, installation or firmware change is required for basic editing.
 
@@ -12,7 +12,7 @@ An independent, open-source editor for compatible NuPhy QMK/VIA keyboards. Use d
 
 1. Set the keyboard to wired mode. Close other keyboard tools.
 2. Open the web app, choose **Connect keyboard** and grant access to your NuPhy. A single authorized keyboard may reconnect automatically. Connecting only reads settings.
-3. Check the detected model and layout. If they differ from your keyboard, disconnect and [report the mismatch](https://github.com/Erimaru11/kick75-companion-public/issues/new/choose).
+3. Check the detected model and layout. If they differ from your keyboard, disconnect and [report the mismatch](https://github.com/Erimaru11/nuphy-companion/issues/new/choose).
 4. Choose **Backups → Download keymap**. Keep the JSON file before editing.
 5. In **Keymap**, choose a layer, click a key, select its new assignment and choose **Save key**. Writes take effect immediately. Undo covers the last edit until refresh.
 6. In **Tester**, choose **Start test** and press keys. Escape stops the test. The browser reports US positions and can miss Fn or system shortcuts.
@@ -43,7 +43,7 @@ Backups include displayed keys across all layers. They exclude macros, encoder r
 
 ## Firmware and updates
 
-**[v0.1.0-beta and optional Kick75 D3 files](https://github.com/Erimaru11/kick75-companion-public/releases/tag/v0.1.0-beta)**. D3 is experimental, only for the Kick75 ANSI QMK model. Read the hardware checks and recovery instructions before flashing. Use the web app with D3. The older local utility is a separate development tool.
+**[v0.1.0-beta and optional Kick75 D3 files](https://github.com/Erimaru11/nuphy-companion/releases/tag/v0.1.0-beta)**. D3 is experimental, only for the Kick75 ANSI QMK model. Read the hardware checks and recovery instructions before flashing. Use the web app with D3. The older local utility is a separate development tool.
 
 The web app recognizes Kick75 diagnostic formats D1–D3. D1 exposes wireless history and sleep controls, D2 adds separate awake and sleep-flag readings, and D3 adds side lighting. A diagnostic format does not identify an exact build. Battery percentages are estimates. Status checks during sleep do not measure electrical current.
 

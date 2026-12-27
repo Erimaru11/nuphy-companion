@@ -2,7 +2,7 @@
 
 ## v0.1.0-beta
 
-[Open NuPhy Companion](https://erimaru11.github.io/kick75-companion-public/) in desktop Chrome or Edge. Use wired USB and compatible QMK/VIA firmware. Start with **Quick guide** and download a keymap backup before editing.
+[Open NuPhy Companion](https://erimaru11.github.io/nuphy-companion/) in desktop Chrome or Edge. Use wired USB and compatible QMK/VIA firmware. Start with **Quick guide** and download a keymap backup before editing.
 
 ### First public web beta
 
@@ -10,7 +10,7 @@
 - Read assignments by layer, save basic keys with readback and undo the last change.
 - Test browser key events and export or restore Companion keymaps.
 - Adjust supported RGB settings and keep browser-local profiles.
-- Download technical details for an optional [bug report](https://github.com/Erimaru11/kick75-companion-public/issues/new/choose).
+- Download technical details for an optional [bug report](https://github.com/Erimaru11/nuphy-companion/issues/new/choose).
 
 ### Fixes included
 
