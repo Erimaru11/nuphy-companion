@@ -37,10 +37,10 @@
     cap.dataset.heat=s.pairs || s.holds ? "check" : s.n>=15 ? "high" : s.n>=5 ? "mid" : "low";
     cap.title=code+" · "+s.n+" presses";
   }
-  function stop(){
+  function stop(reason="Stopped"){
     active=false;
-    start.textContent="Start test";
-    $("healthState").textContent="Stopped";
+    start.textContent=stats.size?"Resume test":"Start test";
+    $("healthState").textContent=reason;
     for(const [code,s] of stats){
       clearTimeout(s.timer);
       s.down=s.last=null;
@@ -48,7 +48,7 @@
     }
   }
   function reset(){
-    stop(); stats.clear(); render();
+    stop(); stats.clear(); start.textContent="Start test"; render();
     $("healthState").textContent="Ready";
     for(const [code,c] of caps){
       delete c.dataset.heat;
@@ -89,10 +89,10 @@
     paint(code,s);
     $("healthState").textContent=code+" · "+s.n+" · Esc to stop";
   }
-  $("healthButton").onclick=()=>{
+  $("connectedHealth").onclick=$("healthButton").onclick=()=>{
     keyTools.stop();
     const pid=Number($("layoutPreview").value);
-    $("healthModel").textContent=$("previewName").textContent+" · USB or Bluetooth · No connection to the app required";
+    $("healthModel").textContent=$("previewName").textContent+" · USB or Bluetooth · Use one keyboard at a time";
     map.style.aspectRatio=$("board").style.aspectRatio;
     map.replaceChildren();
     caps.clear();
@@ -120,6 +120,6 @@
   dialog.addEventListener("close",()=>{if(dialog.open) return; reset();caps.clear();map.replaceChildren();});
   dialog.addEventListener("keydown",handle);
   dialog.addEventListener("keyup",handle);
-  window.addEventListener("blur",()=>{if(active) stop();});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden && active) stop();});
+  window.addEventListener("blur",()=>{if(active) stop("Paused · Window lost focus");});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden && active) stop("Paused · Tab hidden");});
 })();

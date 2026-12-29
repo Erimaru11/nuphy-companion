@@ -28,9 +28,6 @@ a:hover { text-decoration:underline }
 .device-mark svg { display:block; width:100% }
 #previewTitle { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:28px }
 #previewTitle span { color:var(--muted); font-size:13px }
-#supported { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr)); gap:8px; margin:16px 0 }
-#supported button { display:grid; justify-items:center; gap:7px; padding:13px 6px 9px; font-size:13px }
-#supported svg { width:86px; height:36px }
 #supported [aria-pressed=true] { border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink) }
 #supported button:hover { filter:none; border-color:var(--muted) }
 .instrument:has(#previewTitle:not([hidden])) .rail { display:none }
@@ -69,7 +66,7 @@ button:not(.ghost) { background:var(--blue); color:var(--surface); border-color:
 button:hover:enabled { filter:brightness(.92) }
 button:disabled { opacity:.5; cursor:default }
 :focus-visible { outline:3px solid #469bc2; outline-offset:3px }
-[hidden],#disconnectButton:disabled,.hero:has(#disconnectButton:enabled) #connectButton { display:none!important }
+[hidden],#disconnectButton:disabled,body:has(#disconnectButton:enabled) #connectButton { display:none!important }
 .ui-icon { width:16px; vertical-align:middle; filter:invert(1); margin-right:6px }
 .badge { color:var(--muted); font-weight:500; font-size:13px; letter-spacing:0; white-space:nowrap }
 #deviceBadge:before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--line); margin:0 6px 2px 8px }
@@ -111,8 +108,8 @@ input[type=range] { width:100%; margin:0; accent-color:var(--blue); cursor:point
 .history-list { overflow:auto; max-height:250px }
 .history-list div { padding:10px 0; border-bottom:1px solid var(--line) }
 time,meter,#levels { display:block; width:100% }
-#sessionReview { margin-top:14px; padding:14px; background:var(--soft); border-left:3px solid var(--blue) }
-#sessionReview[data-alert=true] { border-color:#e3873d }
+#sessionReview { margin-top:14px; padding:14px; background:var(--soft); border-radius:8px }
+#sessionReview[data-alert=true] { outline:1px solid #ba761c }
 [data-theme=dark] {color-scheme:dark;--surface:#080808;--ink:#fafafa;--muted:#aaa;--blue:#fff;--line:#343434;--soft:#242424;--panel:#141414}
 [data-theme=dark] body { background:#000 }
 [data-theme=dark] .ui-icon { filter:none }
@@ -182,12 +179,50 @@ meter::-webkit-meter-optimum-value { background:var(--ink) }
 #healthMap [data-heat=high] { background:#096a50; color:white }
 #healthMap [data-heat=check] { background:#ffc050; color:#241500 }
 #healthMap i.pressed { box-shadow:inset 0 0 0 3px #3673ff }
-.healthStats { display:grid; grid-template-columns:repeat(3,1fr); margin:16px 0; background:var(--panel); padding:12px 0; border-radius:10px; text-align:center; font-size:13px; color:var(--muted) }
+.healthStats { display:grid; grid-template-columns:repeat(3,1fr); margin:16px 0; background:var(--panel); padding:12px 8px; border-radius:10px; text-align:center; font-size:13px; color:var(--muted) }
 .healthStats div+div { border-left:1px solid var(--line) }
 .healthStats strong { display:block; font-size:22px; color:var(--ink); font-variant-numeric:tabular-nums }
 #healthState,#health details { font-size:13px; color:var(--muted) }
 #healthResults { max-height:130px; overflow:auto }
 #healthResults div { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; border-top:1px solid var(--line); padding:7px 0; font-size:14px }
-#health details { margin-top:10px }
+#health details { margin-top:12px; padding:10px 12px; background:var(--panel); border-radius:8px }
 #health summary { cursor:pointer }
 .hero nav { gap:10px }
+
+/* Preview and device actions */
+.bench:has(#intro:not([hidden])) { grid-template-columns:minmax(0,2fr) minmax(300px,1fr) }
+#previewTitle { align-items:center; flex-wrap:wrap; gap:4px 12px; margin-bottom:30px }
+#previewName { font-size:24px; line-height:1.2 }
+#previewStrip { margin-top:32px }
+#supported { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px }
+#supported button { display:grid; justify-items:center; gap:6px; padding:10px 2px; font-size:12px; font-weight:500; line-height:1.4 }
+#supported svg { width:80%; height:24px; margin:0 }
+#supported [aria-pressed=true] { font-weight:700 }
+#intro { display:grid; align-content:center; gap:22px }
+#intro div+div { border-top:1px solid var(--line); padding-top:22px }
+#intro h2 { line-height:1.3 }
+#intro p { margin:6px 0 16px; text-wrap:pretty }
+#intro button { display:flex; justify-content:center; align-items:center; min-height:44px; width:100% }
+#intro button:hover:enabled { background:var(--ink); opacity:.85 }
+.writeHint { flex-basis:100%; font-size:13px }
+#healthTip { margin:14px 0 8px }
+#healthState { font-variant-numeric:tabular-nums }
+#healthMap:focus-visible { outline:2px solid #4786c9; outline-offset:7px }
+@media(max-width:1050px){
+  #supported { grid-template-columns:repeat(4,1fr) }
+  #supported svg { display:none }
+}
+@media(max-width:850px){
+  .bench:has(#intro:not([hidden])) { grid-template-columns:1fr }
+  #previewTitle { margin-bottom:20px }
+  #previewStrip { margin-top:12px }
+  #intro { gap:16px }
+  #intro div+div { padding-top:16px }
+  #intro p { margin:4px 0 10px }
+  #intro h2,#previewName { font-size:18px }
+  #supported button { min-height:44px; align-items:center }
+  .hero nav { justify-content:space-between }
+}
+@media(max-width:370px){
+  #supported { grid-template-columns:repeat(3,1fr) }
+}

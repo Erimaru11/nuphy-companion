@@ -16,11 +16,13 @@ function reset() {
   el("detailsToggle").setAttribute("aria-expanded","false");
   device = null;
   el("previewTitle").hidden=false;
+  el("previewStrip").hidden=false;
+  el("connectedHealth").hidden=true;
   picker.onchange();
   clearPanels();
   show("intro",true);
   el("model").textContent = "NuPhy Companion";
-  status("Disconnected", "Connect your keyboard in wired mode.");
+  status("Disconnected", "Try a key test or connect to edit.");
 }
 
 // Writes are invoked only from explicit controls after probing the device.
@@ -149,6 +151,7 @@ for (const model of models) {
 function drawBoard(pid) {
   const keys = layouts[pid];
   document.querySelector(".device-mark").replaceChildren(miniature(pid));
+  el("supportLevel").textContent=pid===keyboards.kick75.productId ? "ANSI preview · Tested" : "ANSI preview · Experimental";
   el("previewName").textContent=models.find(m=>m.productId===pid).name;
   for(const b of el("supported").children) b.setAttribute("aria-pressed",String(Number(b.dataset.pid)===pid));
   const width = Math.max(...keys.map(k=>k[0]+k[2]));
@@ -429,6 +432,8 @@ async function connect(automatic = false) {
     if (!selected.opened) await selected.open();
     device = selected;
     el("previewTitle").hidden=true;
+    el("previewStrip").hidden=true;
+    el("connectedHealth").hidden=false;
     picker.value = selected.productId;
     drawBoard(selected.productId);
     el("model").textContent = "NuPhy " + identify(device).name;
@@ -457,5 +462,5 @@ el("disconnectButton").onclick = async () => {
 navigator.hid?.addEventListener("disconnect", event => {
   if (event.device === device) reset();
 });
-if (!navigator.hid) status("WebHID unavailable", "Open in Chrome or Edge.");
+if (!navigator.hid) status("WebHID unavailable", "Keyboard Health is available. Use Chrome or Edge for USB editing.");
 else connect(true);

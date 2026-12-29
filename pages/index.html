@@ -13,10 +13,10 @@
       <div class="device-mark" aria-hidden="true"></div>
       <div>
         <h1><span id="model">NuPhy Companion</span> <span id="deviceBadge" class="badge muted">Not connected</span></h1>
-        <p id="connectionHint" role="status">Connect over USB in Chrome or Edge.</p>
+        <p id="connectionHint" role="status">Try a key test or connect to edit.</p>
       </div>
       <nav>
-        <button class="ghost" id="healthButton" aria-haspopup="dialog">Keyboard Health</button>
+        <button class="ghost" id="connectedHealth" hidden aria-haspopup="dialog">Keyboard Health</button>
         <button class="ghost" id="guideButton" aria-haspopup="dialog">Quick guide</button>
         <select id="theme" aria-label="Theme" title="Theme">
           <option value="auto">System</option>
@@ -24,11 +24,10 @@
           <option value="dark">Dark</option>
         </select>
         <a id="viaLink" href="https://usevia.app/" target="_blank" rel="noreferrer">Open VIA ↗</a>
-        <button id="connectButton"><img src="./icons/usb.svg" alt="" class="ui-icon ui-icon-invert">Connect keyboard</button>
         <button id="disconnectButton" disabled class="ghost">Disconnect</button>
       </nav>
     </header>
-<dialog id="health" aria-labelledby="healthTitle">
+    <dialog id="health" aria-labelledby="healthTitle">
       <div class="status-head"><h2 id="healthTitle">Keyboard Health</h2><button class="ghost" id="healthClose">Close</button></div>
       <p id="healthModel"></p>
       <div id="healthMap" tabindex="-1" aria-label="Key activity map"></div>
@@ -56,7 +55,7 @@
         <li>Try it in <b>Tester</b>. Press Esc to stop. The browser may miss Fn and system shortcuts.</li>
       </ol>
       <p>To restore, choose Backups → Open backup. Check the changes and keep USB connected until verification finishes. An interruption can leave a partial restore.</p>
-      <p>Open <b>Keyboard Health</b> before connecting to check repeat presses over USB or Bluetooth. Select a preview model first.</p>
+      <p>Open <b>Keyboard Health</b> before connecting to check repeat presses over USB or Bluetooth. Choose your model below the preview first.</p>
       <h3>Model support</h3>
       <p><b>Kick75 ANSI</b> · Tested on hardware. Full restore tested in simulation only.</p>
       <p><b>Experimental ANSI profiles</b> · Air60 V2, Air75 V2, Air96 V2, Halo75 V2, Halo96 V2 and Gem80. Hardware testing welcome.</p>
@@ -67,13 +66,16 @@
     </dialog>
     <section class="bench">
       <div class="instrument">
-        <div id="previewTitle"><h2 id="previewName"></h2><span>ANSI preview</span></div>
+        <div id="previewTitle"><h2 id="previewName" aria-live="polite"></h2><span id="supportLevel" aria-live="polite"></span></div>
         <div id="tools" hidden>
           <button class="ghost" id="editMode">Keymap</button>
           <button class="ghost" id="testMode">Tester</button>
           <button class="ghost" id="backupMode">Backups</button>
         </div>
         <div id="board" role="group"></div>
+        <div id="previewStrip">
+          <div id="supported" role="group" aria-label="Preview a keyboard"></div>
+        </div>
         <div id="work" hidden>
           <div id="editPane">
             <p id="layerHint" style="flex-basis:100%;margin:0 0 5px"></p>
@@ -81,6 +83,7 @@
             <select id="assignment" aria-label="New assignment"><option value="" disabled>Choose a key</option></select>
             <button id="writeKey">Save key</button>
             <button class="ghost" id="undoKey">Undo</button>
+            <p class="writeHint">Save writes to the keyboard immediately. Undo covers the last edit until refresh.</p>
           </div>
           <div id="testPane" hidden>
             <button id="startTest">Start test</button><button class="ghost" id="resetTest">Reset</button>
@@ -105,10 +108,17 @@
           <span id="power"></span><button class="secondary-button" id="sleep"></button>
         </div>
       </div>
-      <section id="intro">
-        <h2>Preview a keyboard</h2>
-        <div id="supported" role="group" aria-label="Keyboard previews"></div>
-        <p>To edit keys, connect your QMK/VIA keyboard by USB in wired mode. For Bluetooth testing, open Keyboard Health. Receivers and NuPhyIO do not support editing here.</p>
+      <section id="intro" aria-label="Keyboard tools">
+        <div>
+          <h2>Test your keys</h2>
+          <p>Check for double taps and stuck keys over Bluetooth or USB. No setup needed.</p>
+          <button id="healthButton" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M1 12h6l3-9 4 18 3-9h6"/></svg>Keyboard Health</button>
+        </div>
+        <div>
+          <h2>Set up your keyboard</h2>
+          <p>Remap keys, adjust lighting or back up your layout. Use a USB data cable in wired mode with Chrome or Edge.</p>
+          <button id="connectButton"><img src="./icons/usb.svg" alt="" class="ui-icon">Connect keyboard</button>
+        </div>
       </section>
       <section id="lighting" hidden>
         <div class="status-head"><h2>Key lighting</h2><output id="hex"></output></div>

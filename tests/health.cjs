@@ -46,6 +46,33 @@ const {pathToFileURL}=require('node:url');
    await p.setViewportSize({width,height:800});
    assert(await p.evaluate(()=>health.scrollWidth<=health.clientWidth && document.documentElement.scrollWidth<=innerWidth));
  }
+ await p.click('#healthClose');
+ await p.addInitScript(()=>{
+   const device=Object.assign(new EventTarget(),{
+     vendorId:0x19f5, productId:0x32d5, collections:[{usagePage:0xff60,usage:0x61}],
+     opened:true, async close(){this.opened=false},
+     async sendReport(id,packet){
+       const reply=packet.slice();
+       if(reply[0]===1) reply[2]=13;
+       if(reply[0]===17) reply[1]=4;
+       if(reply[0]===8) reply[0]=255;
+       this.dispatchEvent(Object.assign(new Event('inputreport'),{data:new DataView(reply.buffer)}));
+     }
+   });
+   Object.defineProperty(navigator,'hid',{value:Object.assign(new EventTarget(),{
+     getDevices:async()=>[],requestDevice:async()=>[device]
+   })});
+ });
+ await p.reload();
+ await p.click('#connectButton');
+ await p.waitForSelector('#writeKey');
+ assert(!await p.isVisible('#previewStrip'));
+ await p.click('#connectedHealth');
+ assert(await p.isVisible('#health'));
+ await p.click('#healthClose');
+ await p.click('#disconnectButton');
+ assert(await p.isVisible('#previewStrip'));
+ assert(await p.isVisible('#healthButton'));
  assert.deepEqual(errors,[]);
  console.log('Keyboard Health PASS');
  }finally{await browser.close()}
