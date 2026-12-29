@@ -179,7 +179,7 @@ meter::-webkit-meter-optimum-value { background:var(--ink) }
 #healthMap [data-heat=high] { background:#096a50; color:white }
 #healthMap [data-heat=check] { background:#ffc050; color:#241500 }
 #healthMap i.pressed { box-shadow:inset 0 0 0 3px #3673ff }
-.healthStats { display:grid; grid-template-columns:repeat(3,1fr); margin:16px 0; background:var(--panel); padding:12px 8px; border-radius:10px; text-align:center; font-size:13px; color:var(--muted) }
+.healthStats { display:grid; grid-template-columns:repeat(4,1fr); margin:16px 0; background:var(--panel); padding:12px 8px; border-radius:10px; text-align:center; font-size:13px; color:var(--muted) }
 .healthStats div+div { border-left:1px solid var(--line) }
 .healthStats strong { display:block; font-size:22px; color:var(--ink); font-variant-numeric:tabular-nums }
 #healthState,#health details { font-size:13px; color:var(--muted) }
@@ -226,3 +226,11 @@ meter::-webkit-meter-optimum-value { background:var(--ink) }
 @media(max-width:370px){
   #supported { grid-template-columns:repeat(3,1fr) }
 }
+
+.wakeChoice { display:flex; gap:12px; align-items:center; margin-bottom:12px }
+#wakePrompt { padding:12px; margin:0 0 12px; background:var(--panel); color:var(--ink); font-variant-numeric:tabular-nums; border-radius:8px }
+#healthExport,#syncHealth { margin-top:12px }
+#eventsLog { list-style:none; padding:0; max-height:145px; overflow:auto; font-variant-numeric:tabular-nums }
+#eventsLog li { border-top:1px solid var(--line); padding:6px 0 }
+#radioDelta { color:var(--ink); white-space:pre-line }
+@media(max-width:480px){.healthStats { grid-template-columns:repeat(2,1fr); gap:8px 0 }.healthStats div:nth-child(3){border:0}}

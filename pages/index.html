@@ -35,13 +35,27 @@
         <div>Presses<strong id="presses">0</strong></div>
         <div>Rapid pairs<strong id="pairs">0</strong></div>
         <div>Long holds<strong id="holds">0</strong></div>
+        <div>Auto-repeats<strong id="repeats">0</strong></div>
       </div>
+      <label class="wakeChoice">Test
+        <select id="wakeMode"><option value="0">Key response</option><option value="420">Wake after 7 min</option><option value="600">Wake after 10 min</option><option value="60">Wake after 1 min</option><option value="10">Practice · 10 sec</option></select></label>
+      <p id="wakePrompt" hidden></p>
       <div class="action-grid"><button id="healthStart">Start test</button><button class="ghost" id="healthReset">Reset</button><span id="healthState" role="status">Ready</span></div>
       <p id="healthTip">Tap one key 20 times at a steady pace. Try a nearby key for comparison.</p>
       <div id="healthResults"></div>
+      <details id="healthLog"><summary>Session log · <span id="eventCount">0</span></summary>
+        <p>Latest 100 flags and wake checks. Use test keys only. The report includes key codes and timings.</p>
+        <ol id="eventsLog"></ol>
+      </details>
+      <details><summary>Compare Kick75 firmware counters</summary>
+        <p>Read D1–D3 via USB before testing. Switch to Bluetooth, run the test, then stop and reconnect the same keyboard here without restarting it. Keep this panel open.</p>
+        <p id="radioDelta" role="status"></p>
+        <button id="syncHealth" class="ghost">Read via USB</button>
+      </details>
+      <button id="healthExport" class="ghost">Download report (.txt)</button>
       <details><summary>How to read the test</summary>
-        <p>Darker green means more presses. Amber marks fast repeat presses or long holds. A triple tap counts as two rapid pairs. Auto-repeat is ignored.</p>
-        <p>Use one keyboard at a time. The map shows browser codes on an ANSI layout. Remaps, Fn and system shortcuts may differ. Test data stays in memory until you close this panel.</p>
+        <p>Darker green means more presses. Amber marks fast repeat presses or long holds. A triple tap counts as two rapid pairs. Auto-repeats are counted separately. Rapid pairs are within 50 ms. Long holds start at 5 seconds.</p>
+        <p>Use one keyboard at a time. The map shows browser codes on an ANSI layout. Remaps, Fn and system shortcuts may differ. Closing clears the test. The browser cannot confirm sleep or measure physical wake latency.</p>
       </details>
     </dialog>
 

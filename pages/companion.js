@@ -15,6 +15,7 @@ function status(label, message) {
 function reset() {
   el("detailsToggle").setAttribute("aria-expanded","false");
   device = null;
+  healthRadio.disconnect();
   el("previewTitle").hidden=false;
   el("previewStrip").hidden=false;
   el("connectedHealth").hidden=true;
@@ -105,6 +106,7 @@ function renderDiagnostics(buffer) {
   version.title = "Diagnostic format. Exact build unavailable.";
   const counts = [16, 18, 20, 22].map(offset => view.getUint16(offset, true));
   counts.push(read24(24));
+  healthRadio.read(version.textContent,counts.slice(0,4));
   deviceHistory.record({ first: buffer[27], last: buffer[28], seconds, counts });
   info.textContent = buffer[27] <= 100 && buffer[28] <= 100
     ? `On battery ${buffer[27]}% → ${buffer[28]}% over ${Math.floor(seconds / 3600)}h ${Math.floor(seconds / 60) % 60}m. `
