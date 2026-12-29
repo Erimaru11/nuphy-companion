@@ -171,3 +171,23 @@ meter::-webkit-meter-optimum-value { background:var(--ink) }
   .bench { gap:12px }
   nav { flex-wrap:wrap }
 }
+
+#health { width:min(780px,96vw); max-height:92dvh; padding:clamp(14px,3vw,26px); border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink) }
+#health::backdrop { background:#0009 }
+#healthModel { margin:2px 0 20px }
+#healthMap { position:relative; container-type:inline-size; margin:0 6px 22px; background:#393939; box-shadow:0 0 0 6px #393939; border-radius:3px; outline:none }
+#healthMap i { position:absolute; display:grid; place-items:center; background:#eee; color:#222; border:1px solid #444; border-radius:0.6cqw; font:500 1.36cqw "Segoe UI",sans-serif; overflow:hidden }
+#healthMap [data-heat=low] { background:#b3efd6 }
+#healthMap [data-heat=mid] { background:#51c69e }
+#healthMap [data-heat=high] { background:#096a50; color:white }
+#healthMap [data-heat=check] { background:#ffc050; color:#241500 }
+#healthMap i.pressed { box-shadow:inset 0 0 0 3px #3673ff }
+.healthStats { display:grid; grid-template-columns:repeat(3,1fr); margin:16px 0; background:var(--panel); padding:12px 0; border-radius:10px; text-align:center; font-size:13px; color:var(--muted) }
+.healthStats div+div { border-left:1px solid var(--line) }
+.healthStats strong { display:block; font-size:22px; color:var(--ink); font-variant-numeric:tabular-nums }
+#healthState,#health details { font-size:13px; color:var(--muted) }
+#healthResults { max-height:130px; overflow:auto }
+#healthResults div { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; border-top:1px solid var(--line); padding:7px 0; font-size:14px }
+#health details { margin-top:10px }
+#health summary { cursor:pointer }
+.hero nav { gap:10px }

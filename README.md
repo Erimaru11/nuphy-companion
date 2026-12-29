@@ -8,6 +8,12 @@ An independent, open-source editor for compatible NuPhy QMK/VIA keyboards. Use d
 
 *Kick75 demo with simulated device data. Side lights require the optional D3 test firmware.*
 
+## Keyboard Health
+
+Select a preview layout and open **Keyboard Health → Start test**. No WebHID permission, firmware change or USB cable is needed for this test. Use one keyboard at a time. Tap a suspect key 20 times and compare a nearby key. Press Esc to stop.
+
+Amber flags same-key presses within 50 ms (with a release between them) or holds of at least 5 seconds. These are clues, not a hardware diagnosis. Browser auto-repeat is ignored. Remapped keys and OS shortcuts can affect the map. Closing the panel clears the session.
+
 ## First connection
 
 1. Set the keyboard to wired mode. Close other keyboard tools.
@@ -33,7 +39,7 @@ An independent, open-source editor for compatible NuPhy QMK/VIA keyboards. Use d
 
 Layouts use [NuPhy’s QMK definitions](https://github.com/nuphy-src/qmk_firmware/tree/nuphy-keyboards/keyboards/nuphy). Hardware revisions can differ. The editor supports VIA protocols 9–13 with a readable layer count. Special actions and layer switches are protected. Standard RGB Matrix controls vary by firmware. Use VIA for unsupported assignments or lighting effects.
 
-Bluetooth, wireless receivers, ISO and NuPhyIO are outside this beta. The website does not flash firmware.
+Device configuration requires wired USB. ISO and NuPhyIO editing are outside this beta. Keyboard Health also works over Bluetooth. The website does not flash firmware.
 
 ## Restore a keymap
 

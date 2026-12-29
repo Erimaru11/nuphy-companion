@@ -1,0 +1,52 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome'});
+ try{
+ const p=await browser.newPage();
+ p.setDefaultTimeout(3000);
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(process.argv[2]||pathToFileURL('.build/pages/index.html').href);
+ const val=id=>p.textContent('#'+id);
+ assert.equal(await val('webVersion'),'v0.2.0-beta');
+ for(const btn of await p.locator('#supported button').all()){
+   await btn.click();
+   await p.click('#healthButton');
+   assert.equal(await p.locator('#healthMap i').count(),await p.locator('#board i').count());
+   await p.click('#healthClose');
+ }
+ await p.click('#healthButton');
+ await p.click('#healthStart');
+ await p.evaluate(()=>{
+   for(let i=0;i<3;i++) for(const type of ['keydown','keyup'])
+     document.activeElement.dispatchEvent(new KeyboardEvent(type,{bubbles:true,code:'KeyA'}));
+ });
+ assert.equal(await val('pairs'),'2');
+ await p.keyboard.down('b');await p.keyboard.down('b');
+ assert.equal(await val('presses'),'4');
+ await p.waitForTimeout(5100);
+ assert.equal(await val('holds'),'1');
+ await p.keyboard.up('b');
+ await p.keyboard.press('Escape');
+ await p.keyboard.press('c');
+ assert.equal(await val('presses'),'4');
+ await p.click('#healthReset');
+ assert.equal(await val('pairs'),'0');
+ await p.click('#healthStart');
+ await p.keyboard.press('x');
+ await p.evaluate(()=>window.dispatchEvent(new Event('blur')));
+ await p.keyboard.press('y');
+ assert.equal(await val('presses'),'1');
+ await p.click('#healthClose');
+ await p.click('#healthButton');
+ assert.equal(await val('presses'),'0');
+ for(const width of [390,1280]){
+   await p.setViewportSize({width,height:800});
+   assert(await p.evaluate(()=>health.scrollWidth<=health.clientWidth && document.documentElement.scrollWidth<=innerWidth));
+ }
+ assert.deepEqual(errors,[]);
+ console.log('Keyboard Health PASS');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

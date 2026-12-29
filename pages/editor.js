@@ -363,5 +363,5 @@ const keyTools = (() => {
     switchMode(supported?"edit":"test");
     if(supported) return loadLayer();
   }
-  return {open,reset,system};
+  return {open,reset,system,physical,stop};
 })();

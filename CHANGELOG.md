@@ -1,5 +1,10 @@
 # NuPhy Companion changes
 
+## v0.2.0-beta
+
+- Keyboard Health checks rapid pairs and long holds, with a per-key activity map and troubleshooting tips. Works with browser keyboard events over USB or Bluetooth.
+- No firmware update required. Kick75 D3 remains an optional test build from v0.1.0-beta.
+
 ## v0.1.0-beta
 
 [Open NuPhy Companion](https://erimaru11.github.io/nuphy-companion/) in desktop Chrome or Edge. Use wired USB and compatible QMK/VIA firmware. Start with **Quick guide** and download a keymap backup before editing.

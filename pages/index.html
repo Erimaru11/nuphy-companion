@@ -16,6 +16,7 @@
         <p id="connectionHint" role="status">Connect over USB in Chrome or Edge.</p>
       </div>
       <nav>
+        <button class="ghost" id="healthButton" aria-haspopup="dialog">Keyboard Health</button>
         <button class="ghost" id="guideButton" aria-haspopup="dialog">Quick guide</button>
         <select id="theme" aria-label="Theme" title="Theme">
           <option value="auto">System</option>
@@ -27,6 +28,24 @@
         <button id="disconnectButton" disabled class="ghost">Disconnect</button>
       </nav>
     </header>
+<dialog id="health" aria-labelledby="healthTitle">
+      <div class="status-head"><h2 id="healthTitle">Keyboard Health</h2><button class="ghost" id="healthClose">Close</button></div>
+      <p id="healthModel"></p>
+      <div id="healthMap" tabindex="-1" aria-label="Key activity map"></div>
+      <div class="healthStats">
+        <div>Presses<strong id="presses">0</strong></div>
+        <div>Rapid pairs<strong id="pairs">0</strong></div>
+        <div>Long holds<strong id="holds">0</strong></div>
+      </div>
+      <div class="action-grid"><button id="healthStart">Start test</button><button class="ghost" id="healthReset">Reset</button><span id="healthState" role="status">Ready</span></div>
+      <p id="healthTip">Tap one key 20 times at a steady pace. Try a nearby key for comparison.</p>
+      <div id="healthResults"></div>
+      <details><summary>How to read the test</summary>
+        <p>Darker green means more presses. Amber marks fast repeat presses or long holds. A triple tap counts as two rapid pairs. Auto-repeat is ignored.</p>
+        <p>Use one keyboard at a time. The map shows browser codes on an ANSI layout. Remaps, Fn and system shortcuts may differ. Test data stays in memory until you close this panel.</p>
+      </details>
+    </dialog>
+
     <dialog id="guide" aria-labelledby="guideHeading">
       <div class="status-head"><h2 id="guideHeading">Quick guide</h2><form method="dialog"><button class="ghost" autofocus>Close</button></form></div>
       <ol>
@@ -37,6 +56,7 @@
         <li>Try it in <b>Tester</b>. Press Esc to stop. The browser may miss Fn and system shortcuts.</li>
       </ol>
       <p>To restore, choose Backups → Open backup. Check the changes and keep USB connected until verification finishes. An interruption can leave a partial restore.</p>
+      <p>Open <b>Keyboard Health</b> before connecting to check repeat presses over USB or Bluetooth. Select a preview model first.</p>
       <h3>Model support</h3>
       <p><b>Kick75 ANSI</b> · Tested on hardware. Full restore tested in simulation only.</p>
       <p><b>Experimental ANSI profiles</b> · Air60 V2, Air75 V2, Air96 V2, Halo75 V2, Halo96 V2 and Gem80. Hardware testing welcome.</p>
@@ -88,7 +108,7 @@
       <section id="intro">
         <h2>Preview a keyboard</h2>
         <div id="supported" role="group" aria-label="Keyboard previews"></div>
-        <p>To edit keys, connect your QMK/VIA keyboard by USB in wired mode. Bluetooth, receivers and NuPhyIO aren’t supported.</p>
+        <p>To edit keys, connect your QMK/VIA keyboard by USB in wired mode. For Bluetooth testing, open Keyboard Health. Receivers and NuPhyIO do not support editing here.</p>
       </section>
       <section id="lighting" hidden>
         <div class="status-head"><h2>Key lighting</h2><output id="hex"></output></div>
@@ -158,7 +178,7 @@
     <section class="panel" id="updates">
       <div class="status-head"><h2>Updates</h2><a href="https://github.com/Erimaru11/nuphy-companion/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What’s new ↗</a></div>
       <div class="releaseRows">
-        <div><h3>Companion <span id="webVersion"></span></h3><p>First public beta. Key editor, tester, backups and lighting.</p></div>
+        <div><h3>Companion <span id="webVersion"></span></h3><p>Keyboard Health checks rapid taps and long holds without USB setup.</p></div>
         <div><h3 id="firmwareHeading">Keyboard firmware</h3><p id="firmwareNews" role="status"></p><a id="firmwareNotes" hidden target="_blank" rel="noopener">Review update ↗</a></div>
       </div>
     </section>
@@ -169,6 +189,7 @@
   <script src="./side.js"></script>
   <script src="./layouts.js"></script>
   <script src="./editor.js"></script>
+  <script src="./health.js"></script>
   <script src="./release.js"></script>
   <script src="./companion.js"></script>
 </body>

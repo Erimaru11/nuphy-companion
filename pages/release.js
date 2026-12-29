@@ -1,5 +1,5 @@
 const releaseInfo = (() => {
-  const version = "v0.1.0-beta";
+  const version = "v0.2.0-beta";
   const get = id => document.getElementById(id);
   const repo = "https://github.com/Erimaru11/nuphy-companion";
   // Only list published, tested community releases. Match exact predecessor
