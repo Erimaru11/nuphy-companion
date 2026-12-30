@@ -234,3 +234,24 @@ meter::-webkit-meter-optimum-value { background:var(--ink) }
 #eventsLog li { border-top:1px solid var(--line); padding:6px 0 }
 #radioDelta { color:var(--ink); white-space:pre-line }
 @media(max-width:480px){.healthStats { grid-template-columns:repeat(2,1fr); gap:8px 0 }.healthStats div:nth-child(3){border:0}}
+
+#testChoices { display:grid; gap:8px }
+#testChoices button { display:flex; flex-direction:column; text-align:left; padding:16px; background:var(--panel); gap:3px; border-radius:10px }
+#testChoices button:hover { border-color:var(--ink) }
+#testChoices b {font-size:16px}
+#testChoices span {color:var(--muted);font-weight:400}
+#allTests {margin-bottom:18px}
+#switchGuide {margin:0 0 22px}
+#switchGuide h3 {margin:0;font-size:20px}
+#tapProgress {width:100%;height:10px;margin-top:12px;accent-color:var(--ink)}
+#healthMap.pickSwitch i {cursor:pointer}
+#healthMap.pickSwitch i:not(.targetKey):not(.compareKey):hover {background:#bad5ff}
+#healthMap i.targetKey {background:#235ac5;color:white}
+#healthMap i.compareKey {background:#ffcf61;color:#131313}
+#senseLabel {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#comparison table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:12px}
+#comparison td {border-bottom:1px solid var(--line);padding:6px;text-align:right}
+#comparison td:first-child {text-align:left}
+#comparison tr:first-child {font-weight:700}
+#updates summary {font-size:15px}
+#updates[open] summary {margin-bottom:16px}

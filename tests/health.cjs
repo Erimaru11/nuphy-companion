@@ -18,6 +18,33 @@ const {pathToFileURL}=require('node:url');
    await p.click('#healthClose');
  }
  await p.click('#healthButton');
+ for(const limit of [20,30,50,80]){
+   await p.click('#switchChoice');
+   await p.selectOption('#sense',String(limit));
+   await p.keyboard.press('a');
+   assert.match(await val('stepAction'),/Start with A/);
+   for(const code of ['KeyA','KeyS']){
+     await p.click('#stepAction');
+     await p.evaluate(({code,limit})=>{
+       const send=(t,repeat=false)=>{
+         for(const type of ['keydown','keyup']){
+           const e=new KeyboardEvent(type,{bubbles:true,code,repeat});
+           Object.defineProperty(e,'timeStamp',{value:t});
+           document.activeElement.dispatchEvent(e);
+         }
+       };
+       for(let i=0;i<30;i++){
+         send(500*i);
+         if(!i && code==='KeyA'){send(limit);send(2*limit);send(3*limit,true);}
+       }
+     },{code,limit});
+     await p.waitForFunction(()=>['Compare','Download'].some(word=>document.getElementById('stepAction').textContent.startsWith(word)));
+   }
+   assert.deepEqual(await p.locator('#comparison tr').nth(2).locator('td').allTextContents(),['Rapid repeats','2','0']);
+   assert.deepEqual(await p.locator('#comparison tr').nth(3).locator('td').allTextContents(),['Triple bursts','1','0']);
+   await p.click('#allTests');
+ }
+ await p.click('#freeChoice');
  await p.click('#healthStart');
  await p.evaluate(()=>{
    for(let i=0;i<3;i++) for(const type of ['keydown','keyup'])
@@ -74,6 +101,7 @@ const {pathToFileURL}=require('node:url');
  assert(await p.isVisible('#previewStrip'));
  assert(await p.isVisible('#healthButton'));
  await p.click('#healthButton');
+ await p.click('#wakeChoice');
  await p.clock.install();
  await p.evaluate(()=>healthRadio.read('Firmware D3',[8,7,0,1]));
  await p.selectOption('#wakeMode','420');
@@ -86,6 +114,7 @@ const {pathToFileURL}=require('node:url');
  await p.keyboard.press('Escape');
  await p.evaluate(()=>healthRadio.read('Firmware D3',[9,8,0,1]));
  assert.match(await val('radioDelta'),/Wake attempts 7 → 8/);
+ await p.click('#moreHealth > summary');
  const file=p.waitForEvent('download');
  await p.click('#healthExport');
  const txt=require('fs').readFileSync(await (await file).path(),'utf8');

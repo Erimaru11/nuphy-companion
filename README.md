@@ -10,11 +10,13 @@ An independent, open-source editor for compatible NuPhy QMK/VIA keyboards. Use d
 
 ## Keyboard Health
 
-Select a preview layout and open **Keyboard Health → Start test**. No WebHID permission, firmware change or USB cable is needed for this test. Use one keyboard at a time. Tap a suspect key 20 times and compare a nearby key. Press Esc to stop.
+Select a preview layout and open **Keyboard Health → Free test → Start test**. No WebHID permission, firmware change or USB cable is needed for this test. Use one keyboard at a time. Tap a suspect key 20 times and compare a nearby key. Press Esc to stop.
 
 Amber flags same-key presses within 50 ms (with a release between them) or holds of at least 5 seconds. These are clues, not a hardware diagnosis. Browser auto-repeat is counted separately. Remapped keys and OS shortcuts can affect the map. Closing the panel clears the session.
 
-For a wake check, select **Wake after 7 min** and start on Bluetooth. Keep the tab focused. Tap A once when prompted. The session log records the first observed key after idle and its release. Idle time does not establish sleep or measure physical wake latency. Use only test keys. The local text report includes key codes, up to 100 durations per key and the last 100 log events. For Kick75 D1–D3, compare USB readings before and after the test without restarting the keyboard. Counters cover the whole interval.
+**Switch Health Test** compares 30 taps on a selected key with 30 on a nearby key. Choose 20, 30, 50 or 80 ms. A higher threshold flags wider gaps. Rapid presses within a burst do not advance progress. Browser auto-repeat is excluded. Compare over USB before drawing conclusions.
+
+For a wake check, open **Wake test** and select **Wake after 7 min** and start on Bluetooth. Keep the tab focused. Tap A once when prompted. The session log records the first observed key after idle and its release. Idle time does not establish sleep or measure physical wake latency. Use only test keys. The local text report includes key codes, up to 100 durations per key and the last 100 log events. For Kick75 D1–D3, compare USB readings before and after the test without restarting the keyboard. Counters cover the whole interval.
 
 ## First connection
 

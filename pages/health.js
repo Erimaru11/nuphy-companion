@@ -1,6 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const dialog = $("health"), map = $("healthMap"), start = $("healthStart");
+  const guided = createSwitchTest(dialog,map);
   const stats = new Map(), caps = new Map();
   let active = false;
   const mode=$("wakeMode"), prompt=$("wakePrompt");
@@ -80,6 +81,7 @@
       rows.push([code,s]);
     }
     $("repeats").textContent=[...stats.values()].reduce((n,s)=>n+s.total,0);
+    $("healthTip").hidden=!pairs && !holds && !interrupted;
     $("presses").textContent=presses;
     $("pairs").textContent=pairs;
     $("holds").textContent=holds;
@@ -185,7 +187,7 @@
   $("connectedHealth").onclick=$("healthButton").onclick=()=>{
     keyTools.stop();
     const pid=Number($("layoutPreview").value);
-    $("healthModel").textContent=$("previewName").textContent+" · USB or Bluetooth · Use one keyboard at a time";
+    $("healthModel").textContent=$("previewName").textContent+" · USB or Bluetooth";
     map.style.aspectRatio=$("board").style.aspectRatio;
     map.replaceChildren();
     caps.clear();
@@ -199,7 +201,30 @@
       caps.set(code,cap);
       map.append(cap);
     });
-    mode.value="0"; reset(); dialog.showModal(); start.focus();
+    guided.setup(layouts[pid]);
+    mode.value="0"; reset(); dialog.showModal(); menu();
+  };
+  function menu(){
+    if(active) stop();
+    guided.leave();
+    $("testChoices").hidden=false;
+    map.hidden=$("allTests").hidden=$("regularTest").hidden=true;
+    $("switchChoice").focus();
+  }
+  $("allTests").onclick=menu;
+  for(const name of ["free","wake","switch"]) $(name+"Choice").onclick=()=>{
+    $("testChoices").hidden=true;
+    map.hidden=$("allTests").hidden=false;
+    if(name==="switch") return guided.open();
+    if(Boolean(+mode.value)!==(name==="wake")){
+      mode.value=name==="wake"?"420":"0";reset();
+    }
+    for(const [code,s] of stats) paint(code,s);
+    $("regularTest").hidden=false;
+    mode.options[0].hidden=true;
+    mode.parentElement.hidden=name!=="wake";
+    $("moreHealth").open=false;
+    tick();start.focus();
   };
   start.onclick=()=>{
     if(active) return stop();
@@ -211,7 +236,7 @@
   };
   $("healthReset").onclick=reset;
   $("healthClose").onclick=()=>dialog.close();
-  dialog.addEventListener("close",()=>{if(dialog.open) return; reset();caps.clear();map.replaceChildren();});
+  dialog.addEventListener("close",()=>{if(dialog.open) return; guided.leave(); reset();caps.clear();map.replaceChildren();});
   dialog.addEventListener("keydown",handle);
   dialog.addEventListener("keyup",handle);
   window.addEventListener("blur",()=>{if(active) stop("Paused · Window lost focus");});
